@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.4 - 2026-12-19
+
+### Changed
+
+- Pins lint-mojo 0.2.4.
+
 ## 0.2.3 - 2026-12-02
 
 ### Changed
