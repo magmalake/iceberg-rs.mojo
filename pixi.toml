@@ -5,7 +5,7 @@ authors = ["Marius S <39998+winding-lines@users.noreply.github.com>"]
 description = "Apache Iceberg for Mojo — catalogs, scans and appends via FFI to a Rust cdylib over iceberg-rust. Track A of the magmalake roadmap: a working bridge, and the parity oracle for the native Mojo stack."
 preview = ["pixi-build"]
 channels = [
-    "https://conda.modular.com/max-nightly",
+    "https://conda.modular.com/max",
     "conda-forge",
 ]
 platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
@@ -17,13 +17,13 @@ iceberg-shim = { path = "ffi" }
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "13fa52fc3a17d0e89939e6fad1dce577c876a5a6" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "2028ef015fef8443c0ff4e23552b5eb4cb52eab1" }
 # One toolchain: the tin, its tests and every consumer use the same Mojo
-# nightly. A precompiled Mojo package (.mojoc) loads only in the compiler
+# release. A precompiled Mojo package (.mojoc) loads only in the compiler
 # version that built it, so the pin is exact here and in [package] below, and
 # it moves across all magmalake tins together. `mojo` rather than just
 # `mojo-compiler`, for the `mojo format` that `fmt` and `format-check` run.
-mojo = "==1.3.0.dev2026120205"
+mojo = "==1.3.0"
 
 [tasks]
 # The round-trip gate: sqlite SQL catalog in a temp dir, a partitioned table,
@@ -67,11 +67,11 @@ path = "src/iceberg_rs"
 name = "iceberg_rs"
 
 [package.host-dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
+mojo-compiler = "==1.3.0"
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
+mojo-compiler = "==1.3.0"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
+mojo-compiler = "==1.3.0"
 iceberg-shim = { path = "ffi" }
