@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.5 - 2026-12-21
+
 ### Changed
 
 - Builds with pixi-build-mojo 0.3, pinned to `0.3.*`. The package stays a
