@@ -60,11 +60,14 @@ name = "iceberg-rs-mojo"
 version = "0.2.4"
 
 [package.build]
-backend = { name = "pixi-build-mojo", version = "0.*" }
+backend = { name = "pixi-build-mojo", version = "0.3.*" }
 
 [package.build.config.pkg]
 path = "src/iceberg_rs"
 name = "iceberg_rs"
+# pixi-build-mojo 0.3 ships a library as source by default; keep the
+# precompiled package (.mojoc) that consumers have always installed.
+format = "precompiled"
 
 [package.host-dependencies]
 mojo-compiler = "==1.3.0"
