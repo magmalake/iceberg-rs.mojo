@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- Builds with pixi-build-mojo 0.3, pinned to `0.3.*`. The package stays a
+  precompiled `.mojoc` (`pkg.format = "precompiled"`); 0.3 would otherwise
+  ship the sources as a noarch package and reject `pkg.extra-args`.
+
 ## 0.2.4 - 2026-12-19
 
 ### Changed
