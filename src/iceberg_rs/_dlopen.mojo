@@ -30,7 +30,8 @@ costs hundreds of microseconds), so it runs once; flare, which still opens
 some of its shims per call, runs it per call.
 """
 
-from std.ffi import DEFAULT_RTLD, OwnedDLHandle, external_call
+import libc
+from std.ffi import DEFAULT_RTLD, OwnedDLHandle
 from std.os import getenv
 from std.os.path import dirname, exists, realpath
 from std.sys import CompilationTarget
@@ -43,7 +44,7 @@ def executable_dir() -> String:
         comptime if CompilationTarget.is_macos():
             var buf = List[UInt8](length=4096, fill=0)
             var size = List[UInt32](length=1, fill=4095)
-            var rc = external_call["_NSGetExecutablePath", Int32](
+            var rc = libc.ns_get_executable_path(
                 buf.unsafe_ptr(), size.unsafe_ptr()
             )
             if rc != 0:
