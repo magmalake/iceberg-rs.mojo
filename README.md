@@ -128,7 +128,7 @@ def main() raises:
         print(batch.int_col("id"), batch.float_col("amount"))
 ```
 
-Consume it with `-I ../iceberg-rs.mojo/src` plus the installed
+Consume it with `-I ../iceberg-rs.mojo/src -I ../libc.mojo/src` plus the installed
 shim (no link flags; it is dlopened at runtime), or as a pixi source dependency
 (`iceberg-rs-mojo`, import `from iceberg_rs import …`).
 
